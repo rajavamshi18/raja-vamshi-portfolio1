@@ -1,0 +1,13 @@
+{
+  "pattern": "frame_{index}.webp",
+  "pad": 4,
+  "startIndex": 1,
+  "count": 240,
+  "fps": 24,
+  "segments": {
+    "working": [0, 47],
+    "lookLeft": [48, 83],
+    "lookRight": [84, 119],
+    "greeting": [120, 239]
+  }
+}
