@@ -4,16 +4,17 @@ import * as THREE from 'three';
 import { STATES } from './heroDirector.js';
 
 const COLORS = {
-  skin: '#f1c4a3',
-  skinShade: '#e5ad8c',
-  hair: '#2c1f1b',
-  shirt: '#f7f4f1',
-  shirtShade: '#ebe5e1',
-  eye: '#3a2620',
-  lip: '#b85563',
-  blush: '#f0a0a8',
-  headset: '#f2f0ef',
-  cushion: '#d9d3d1',
+  skin: '#f2c3a2',
+  skinShade: '#e6b08c',
+  hair: '#261b18',
+  shirt: '#35455e',
+  shirtShade: '#4a5d7c',
+  collarTrim: '#eceef2',
+  eye: '#2d1e1a',
+  mouthLine: '#a36658',
+  headset: '#eceaf0',
+  headsetAccent: '#8c3b4a',
+  cushion: '#4b4552',
   laptop: '#dfe2e6',
   laptopDark: '#c9cdd3',
 };
@@ -127,26 +128,26 @@ function applyArm(shoulder, elbow, a) {
 }
 
 function Arm({ side, shoulderRef, elbowRef, fingerRef }) {
-  const x = side === 'right' ? -0.225 : 0.225;
+  const x = side === 'right' ? -0.24 : 0.24;
   return (
     <group ref={shoulderRef} position={[x, 1.24, 0]}>
       <mesh position={[0, -0.13, 0]}>
-        <capsuleGeometry args={[0.055, 0.19, 6, 16]} />
-        <meshStandardMaterial color={COLORS.shirt} roughness={0.85} />
+        <capsuleGeometry args={[0.058, 0.19, 6, 16]} />
+        <meshStandardMaterial color={COLORS.shirt} roughness={0.78} />
       </mesh>
       <group ref={elbowRef} position={[0, -0.27, 0]}>
         <mesh position={[0, -0.12, 0]}>
-          <capsuleGeometry args={[0.044, 0.17, 6, 16]} />
-          <meshStandardMaterial color={COLORS.skin} roughness={0.7} />
+          <capsuleGeometry args={[0.046, 0.17, 6, 16]} />
+          <meshStandardMaterial color={COLORS.skin} roughness={0.68} />
         </mesh>
         <mesh position={[0, -0.255, 0]} scale={[1, 1.1, 0.8]}>
-          <sphereGeometry args={[0.052, 20, 16]} />
-          <meshStandardMaterial color={COLORS.skin} roughness={0.7} />
+          <sphereGeometry args={[0.053, 20, 16]} />
+          <meshStandardMaterial color={COLORS.skin} roughness={0.68} />
         </mesh>
         {fingerRef && (
           <mesh ref={fingerRef} position={[0, -0.32, 0.01]}>
             <capsuleGeometry args={[0.014, 0.06, 4, 8]} />
-            <meshStandardMaterial color={COLORS.skin} roughness={0.7} />
+            <meshStandardMaterial color={COLORS.skin} roughness={0.68} />
           </mesh>
         )}
       </group>
@@ -226,7 +227,7 @@ function CharacterRig({ director }) {
 
     const h = c.headset;
     headsetPivot.current.rotation.set(c.headX * (1 - h), c.headY * (1 - h), c.headZ * (1 - h));
-    headsetInner.current.position.set(0, lerp(0.19, -0.07, h), lerp(0, 0.015, h));
+    headsetInner.current.position.set(0, lerp(0.2, -0.07, h), lerp(0, 0.015, h));
     headsetInner.current.rotation.x = lerp(0, -1.5, h);
 
     applyArm(rShoulder.current, rElbow.current, c.r);
@@ -262,89 +263,92 @@ function CharacterRig({ director }) {
 
       {/* Character */}
       <group ref={torso} position={[0, 0, -0.25]}>
-        <mesh position={[0, 1.03, 0]} scale={[1.15, 1, 0.75]}>
-          <capsuleGeometry args={[0.19, 0.32, 8, 24]} />
-          <meshStandardMaterial color={COLORS.shirt} roughness={0.85} />
+        <mesh position={[0, 1.03, 0]} scale={[1.22, 1, 0.78]}>
+          <capsuleGeometry args={[0.198, 0.33, 8, 24]} />
+          <meshStandardMaterial color={COLORS.shirt} roughness={0.78} />
         </mesh>
         <mesh position={[0, 1.33, 0.02]} rotation={[0.25, 0, 0]}>
-          <torusGeometry args={[0.07, 0.018, 8, 24]} />
-          <meshStandardMaterial color={COLORS.shirtShade} roughness={0.85} />
+          <torusGeometry args={[0.078, 0.018, 8, 24]} />
+          <meshStandardMaterial color={COLORS.shirtShade} roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 1.345, 0.015]} rotation={[0.25, 0, 0]}>
+          <torusGeometry args={[0.064, 0.01, 8, 24]} />
+          <meshStandardMaterial color={COLORS.collarTrim} roughness={0.7} />
         </mesh>
         <mesh position={[0, 1.34, 0]}>
-          <cylinderGeometry args={[0.048, 0.052, 0.1, 16]} />
-          <meshStandardMaterial color={COLORS.skinShade} roughness={0.7} />
+          <cylinderGeometry args={[0.053, 0.059, 0.11, 16]} />
+          <meshStandardMaterial color={COLORS.skinShade} roughness={0.68} />
         </mesh>
 
         <group ref={head} position={[0, 1.37, 0]}>
-          <mesh position={[0, 0.17, 0]} scale={[1, 1.06, 0.95]}>
+          <mesh position={[0, 0.17, 0]} scale={[0.98, 1.06, 0.94]}>
             <sphereGeometry args={[0.17, 40, 32]} />
             <meshStandardMaterial color={COLORS.skin} roughness={0.65} />
           </mesh>
-          <mesh position={[0, 0.2, -0.045]}>
-            <sphereGeometry args={[0.18, 40, 32]} />
-            <meshStandardMaterial color={COLORS.hair} roughness={0.8} />
+          {/* Short textured men's hair (cleanly offset from face surface) */}
+          <mesh position={[0, 0.215, -0.036]} scale={[1.01, 0.94, 0.98]}>
+            <sphereGeometry args={[0.174, 40, 32]} />
+            <meshStandardMaterial color={COLORS.hair} roughness={0.82} />
           </mesh>
-          <mesh position={[0, 0.292, 0.075]} scale={[1.25, 0.42, 0.8]}>
-            <sphereGeometry args={[0.12, 32, 16]} />
-            <meshStandardMaterial color={COLORS.hair} roughness={0.8} />
+          <mesh position={[0.008, 0.308, 0.036]} rotation={[0.16, 0, -0.08]} scale={[1.08, 0.45, 0.88]}>
+            <sphereGeometry args={[0.126, 32, 18]} />
+            <meshStandardMaterial color={COLORS.hair} roughness={0.82} />
           </mesh>
-          <mesh position={[0, 0.385, -0.07]}>
-            <sphereGeometry args={[0.075, 24, 16]} />
-            <meshStandardMaterial color={COLORS.hair} roughness={0.8} />
+          <mesh position={[-0.03, 0.296, 0.08]} rotation={[0.22, 0.12, 0.14]} scale={[0.85, 0.34, 0.6]}>
+            <sphereGeometry args={[0.09, 24, 16]} />
+            <meshStandardMaterial color={COLORS.hair} roughness={0.82} />
           </mesh>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[0.168 * s, 0.16, 0]}>
+            <mesh key={s} position={[0.168 * s, 0.158, 0]}>
               <sphereGeometry args={[0.03, 12, 10]} />
-              <meshStandardMaterial color={COLORS.skinShade} roughness={0.7} />
+              <meshStandardMaterial color={COLORS.skinShade} roughness={0.68} />
             </mesh>
           ))}
 
-          <group ref={eyes} position={[0, 0.168, 0.143]}>
+          <group ref={eyes} position={[0, 0.168, 0.144]}>
             <Eye x={-0.062} irisRef={irisR} />
             <Eye x={0.062} irisRef={irisL} />
           </group>
-          <mesh ref={browR} position={[-0.062, 0.228, 0.156]} rotation={[0, 0, -0.12]}>
-            <boxGeometry args={[0.052, 0.009, 0.01]} />
+          <mesh ref={browR} position={[-0.062, 0.228, 0.155]} rotation={[0, 0, -0.05]}>
+            <boxGeometry args={[0.054, 0.013, 0.01]} />
             <meshStandardMaterial color={COLORS.hair} />
           </mesh>
-          <mesh ref={browL} position={[0.062, 0.228, 0.156]} rotation={[0, 0, 0.12]}>
-            <boxGeometry args={[0.052, 0.009, 0.01]} />
+          <mesh ref={browL} position={[0.062, 0.228, 0.155]} rotation={[0, 0, 0.05]}>
+            <boxGeometry args={[0.054, 0.013, 0.01]} />
             <meshStandardMaterial color={COLORS.hair} />
           </mesh>
-          <mesh position={[0, 0.118, 0.168]}>
-            <sphereGeometry args={[0.015, 12, 10]} />
-            <meshStandardMaterial color={COLORS.skinShade} roughness={0.7} />
+          <mesh position={[0, 0.118, 0.165]}>
+            <sphereGeometry args={[0.016, 12, 10]} />
+            <meshStandardMaterial color={COLORS.skinShade} roughness={0.68} />
           </mesh>
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[0.098 * s, 0.1, 0.132]} scale={[1, 0.7, 0.3]}>
-              <sphereGeometry args={[0.026, 12, 10]} />
-              <meshBasicMaterial color={COLORS.blush} transparent opacity={0.55} />
-            </mesh>
-          ))}
-          <mesh ref={smile} position={[0, 0.078, 0.158]} rotation={[0, 0, Math.PI]}>
-            <torusGeometry args={[0.026, 0.0055, 8, 20, Math.PI]} />
-            <meshStandardMaterial color={COLORS.lip} roughness={0.5} />
+          <mesh ref={smile} position={[0, 0.076, 0.155]} rotation={[0, 0, Math.PI]}>
+            <torusGeometry args={[0.025, 0.005, 8, 20, Math.PI]} />
+            <meshStandardMaterial color={COLORS.mouthLine} roughness={0.55} />
           </mesh>
-          <mesh ref={mouth} position={[0, 0.07, 0.152]}>
+          <mesh ref={mouth} position={[0, 0.068, 0.15]}>
             <sphereGeometry args={[0.022, 16, 12]} />
-            <meshStandardMaterial color="#7d2c38" roughness={0.6} />
+            <meshStandardMaterial color="#7d3840" roughness={0.6} />
           </mesh>
         </group>
 
         <group ref={headsetPivot} position={[0, 1.37, 0]}>
           <group ref={headsetInner}>
             <mesh>
-              <torusGeometry args={[0.188, 0.016, 10, 40, Math.PI]} />
+              <torusGeometry args={[0.194, 0.016, 10, 40, Math.PI]} />
               <meshStandardMaterial color={COLORS.headset} roughness={0.4} />
             </mesh>
             {[-1, 1].map((s) => (
-              <group key={s} position={[0.19 * s, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+              <group key={s} position={[0.196 * s, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
                 <mesh>
-                  <cylinderGeometry args={[0.05, 0.05, 0.04, 28]} />
+                  <cylinderGeometry args={[0.051, 0.051, 0.04, 28]} />
                   <meshStandardMaterial color={COLORS.headset} roughness={0.4} />
                 </mesh>
+                <mesh position={[0, 0.021 * s, 0]}>
+                  <cylinderGeometry args={[0.028, 0.028, 0.006, 24]} />
+                  <meshStandardMaterial color={COLORS.headsetAccent} roughness={0.4} />
+                </mesh>
                 <mesh position={[0, -0.022 * s, 0]}>
-                  <cylinderGeometry args={[0.042, 0.042, 0.012, 28]} />
+                  <cylinderGeometry args={[0.043, 0.043, 0.012, 28]} />
                   <meshStandardMaterial color={COLORS.cushion} roughness={0.8} />
                 </mesh>
               </group>
@@ -381,13 +385,13 @@ export default function Character3D({ director, active = true }) {
       frameloop={active ? 'always' : 'never'}
       camera={{ fov: 26, near: 0.1, far: 50, position: [0, 1.42, 3.1] }}
       gl={{ antialias: true, alpha: true }}
-      aria-label="Animated 3D character working on a laptop"
+      aria-label="Animated 3D male developer character working on a laptop"
       role="img"
     >
-      <ambientLight intensity={0.95} />
-      <hemisphereLight args={['#ffffff', '#f1cfd5', 0.7]} />
-      <directionalLight position={[2.5, 4, 3]} intensity={1.5} />
-      <directionalLight position={[-3, 2, 2]} intensity={0.45} color="#ffe9ec" />
+      <ambientLight intensity={0.75} />
+      <hemisphereLight args={['#ffffff', '#e8e4e6', 0.55]} />
+      <directionalLight position={[2.5, 4, 3]} intensity={1.25} />
+      <directionalLight position={[-3, 2, 2]} intensity={0.35} color="#fff5f7" />
       <CharacterRig director={director} />
       <CameraRig />
     </Canvas>

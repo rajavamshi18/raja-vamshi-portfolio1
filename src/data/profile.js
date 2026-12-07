@@ -6,13 +6,13 @@ export const profile = {
   title: 'Java Full Stack Developer',
   tagline: 'I build reliable Spring Boot services and clean, responsive web interfaces.',
   location: 'India', // PLACEHOLDER
-  email: 'rajavamshi18@gmail.com',
+  email: 'rajavamshiranga@gmail.com',
   whatsapp: '917032074873', // country code + number, digits only
   whatsappMessage: "Hi Raja, I saw your portfolio and I'd like to connect.",
   resumeUrl: '', // PLACEHOLDER: put resume.pdf in /public and set '/resume.pdf'
   socials: [
-    { label: 'GitHub', url: 'https://github.com/' }, // PLACEHOLDER
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/' }, // PLACEHOLDER
+    { label: 'GitHub', url: 'https://github.com/rajavamshi18' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/raja-vamshi-ranga-62aa551a5/' },
   ],
 };
 

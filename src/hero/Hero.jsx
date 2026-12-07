@@ -151,7 +151,7 @@ export default function Hero() {
         <div className="glass-card mx-auto mt-4 inline-flex md:mt-6 items-center gap-3 px-4 py-3 md:mx-0">
           <CursorIcon />
           <span className="text-sm text-ink-soft">
-            {isDesktop ? 'Move cursor to call me !' : 'Tap her to say hi again'}
+            {isDesktop ? 'Move cursor to call me !' : 'Tap me to say hi again'}
           </span>
         </div>
       </div>

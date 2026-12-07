@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { about, experience, profile, projects, skillGroups } from '../data/profile.js';
 import { Icon, ICONS, whatsappUrl } from './icons.jsx';
+import VisitorCount from './VisitorCount.jsx';
 
 function useReveal() {
   const ref = useRef(null);
@@ -226,6 +227,7 @@ function ContactButton({ href, icon, variant = 'outline', external = false, clas
 export function Footer() {
   return (
     <footer className="px-6 pb-10 text-center text-xs text-ink-soft">
+      <VisitorCount />
       &copy; {new Date().getFullYear()} {profile.firstName} {profile.lastName}
     </footer>
   );
